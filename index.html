@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Teológico - Sistema de Estudos Bíblicos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">✝️</div>
+                <h1>Quiz Teológico</h1>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="teacherLoginBtn">
+                    <span>👨‍🏫</span> Professor
+                </button>
+                <button class="btn btn-secondary" id="studentLoginBtn">
+                    <span>👨‍🎓</span> Aluno
+                </button>
+            </div>
+        </header>
+
+        <!-- Student Login Screen -->
+        <div class="login-container" id="studentLoginScreen">
+            <div class="login-card fade-in">
+                <h2>Acesso do Aluno</h2>
+                <div class="form-group">
+                    <label for="studentName">Nome Completo</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Digite seu nome" />
+                </div>
+                <div class="form-group">
+                    <label for="studentPhone">Telefone</label>
+                    <input type="text" id="studentPhone" class="form-control" placeholder="Digite seu telefone" />
+                </div>
+                <button class="btn btn-primary" id="studentLogin" style="width: 100%;">
+                    <span>🚀</span> Entrar no Quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Teacher Login Screen -->
+        <div class="login-container" id="teacherLoginScreen" style="display: none;">
+            <div class="login-card fade-in">
+                <h2>Acesso do Professor</h2>
+                <div class="form-group">
+                    <label for="teacherUsername">Usuário</label>
+                    <input type="text" id="teacherUsername" class="form-control" placeholder="Digite seu usuário" />
+                </div>
+                <div class="form-group">
+                    <label for="teacherPassword">Senha</label>
+                    <input type="password" id="teacherPassword" class="form-control" placeholder="Digite sua senha" />
+                </div>
+                <button class="btn btn-primary" id="teacherLogin" style="width: 100%;">
+                    <span>🔐</span> Acessar Painel
+                </button>
+            </div>
+        </div>
+
+        <!-- Student Quiz Screen -->
+        <div class="quiz-container" id="quizScreen">
+            <div class="quiz-header">
+                <h2 class="quiz-title">Quiz de Teologia Bíblica</h2>
+                <p id="studentWelcome">Bem-vindo, <span id="studentNameDisplay"></span>!</p>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgressBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="question-card fade-in" id="questionCard">
+                <div class="question-text" id="questionText">Carregando pergunta...</div>
+                <div class="options-container" id="optionsContainer"></div>
+                <div class="quiz-actions">
+                    <button class="btn btn-secondary" id="prevQuestion" disabled>
+                        <span>⬅️</span> Anterior
+                    </button>
+                    <button class="btn btn-primary" id="nextQuestion">
+                        Próxima <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-container" id="resultsScreen">
+            <div class="results-card fade-in">
+                <h2 class="results-title">Quiz Concluído!</h2>
+                <div class="results-score" id="finalScore">0%</div>
+                <p class="results-message" id="resultsMessage">
+                    Parabéns por completar o quiz de Teologia Bíblica!
+                </p>
+                <button class="btn btn-primary" id="backToDashboard">
+                    <span>📊</span> Ver Resultados Detalhados
+                </button>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard -->
+        <div class="dashboard" id="teacherDashboard">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Painel do Professor</h2>
+                <div>
+                    <button class="btn btn-primary" id="manageQuestionsBtn">
+                        <span>📝</span> Gerenciar Perguntas
+                    </button>
+                    <button class="btn btn-secondary" id="logoutTeacher">
+                        <span>🚪</span> Sair
+                    </button>
+                </div>
+            </div>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <h3>Alunos Ativos</h3>
+                    <div class="stat-value" id="activeStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Quiz em Andamento</h3>
+                    <div class="stat-value" id="activeQuizzes">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Média de Acertos</h3>
+                    <div class="stat-value" id="averageScore">0%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Perguntas Cadastradas</h3>
+                    <div class="stat-value" id="totalQuestions">0</div>
+                </div>
+            </div>
+            <div class="dashboard-content">
+                <div class="main-panel">
+                    <h3 class="panel-title"><span>📈</span> Atividade em Tempo Real</h3>
+                    <div class="live-activity" id="liveActivity"></div>
+                </div>
+                <div class="side-panel">
+                    <h3 class="panel-title"><span>🏆</span> Ranking de Alunos</h3>
+                    <ul class="ranking-list" id="rankingList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Panel -->
+        <div class="teacher-panel" id="teacherPanel">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Gerenciamento de Perguntas</h2>
+                <div>
+                    <button class="btn btn-secondary" id="backToDashboardBtn">
+                        <span>⬅️</span> Voltar ao Dashboard
+                    </button>
+                    <button class="btn btn-primary" id="addQuestionBtn">
+                        <span>➕</span> Nova Pergunta
+                    </button>
+                </div>
+            </div>
+            <div class="panel-tabs">
+                <div class="tab active" data-tab="questions">Perguntas</div>
+                <div class="tab" data-tab="results">Resultados</div>
+                <div class="tab" data-tab="settings">Configurações</div>
+            </div>
+            <div class="tab-content active" id="questionsTab">
+                <div class="question-list">
+                    <h3 class="panel-title">Perguntas Cadastradas</h3>
+                    <div id="questionsList"></div>
+                </div>
+            </div>
+            <div class="tab-content" id="resultsTab">
+                <h3 class="panel-title">Resultados Detalhados</h3>
+                <p>Funcionalidade em desenvolvimento...</p>
+            </div>
+            <div class="tab-content" id="settingsTab">
+                <h3 class="panel-title">Configurações do Sistema</h3>
+                <p>Funcionalidade em desenvolvimento...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Adicionar Nova Pergunta</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="question-form">
+                <div class="form-group">
+                    <label for="modalQuestionText">Pergunta</label>
+                    <textarea id="modalQuestionText" class="form-control" rows="3" placeholder="Digite a pergunta..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalOptionA">Opção A</label>
+                        <input type="text" id="modalOptionA" class="form-control" placeholder="Resposta A" />
+                    </div>
+                    <div class="form-group">
+                        <label for="modalOptionB">Opção B</label>
+                        <input type="text" id="modalOptionB" class="form-control" placeholder="Resposta B" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalOptionC">Opção C</label>
+                        <input type="text" id="modalOptionC" class="form-control" placeholder="Resposta C" />
+                    </div>
+                    <div class="form-group">
+                        <label for="modalOptionD">Opção D</label>
+                        <input type="text" id="modalOptionD" class="form-control" placeholder="Resposta D" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="modalCorrectAnswer">Resposta Correta</label>
+                    <select id="modalCorrectAnswer" class="form-control">
+                        <option value="A">Opção A</option>
+                        <option value="B">Opção B</option>
+                        <option value="C">Opção C</option>
+                        <option value="D">Opção D</option>
+                    </select>
+                </div>
+                <div class="form-actions" style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button class="btn btn-secondary" id="cancelQuestion">Cancelar</button>
+                    <button class="btn btn-primary" id="saveQuestion"><span>💾</span> Salvar Pergunta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
